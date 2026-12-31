@@ -347,6 +347,13 @@
             v-model="editForm.output" />
           <div id="appOutputHelp" class="form-text">{{ $t('apps.output_desc') }}</div>
         </div>
+        <!-- per-app display override -->
+        <div class="mb-3">
+          <label for="appOutputName" class="form-label">{{ $t('apps.display_override_name') }}</label>
+          <input type="text" class="form-control monospace" id="appOutputName" aria-describedby="appOutputNameHelp"
+            v-model="editForm['output-name']" placeholder="0 / 1" />
+          <div id="appOutputNameHelp" class="form-text">{{ $t('apps.display_override_desc') }}</div>
+        </div>
         <!-- auto-detach -->
         <Checkbox class="mb-3"
                   id="autoDetach"
@@ -531,6 +538,7 @@
   const newApp = {
     "name": "New App",
     "output": "",
+    "output-name": "",
     "cmd": "",
     "exclude-global-prep-cmd": false,
     "exclude-global-state-cmd": false,

@@ -10,6 +10,19 @@ Major features:
 - [x] Commands for client connection/disconnection (checkout [Auto pause/resume games](https://github.com/ClassicOldSong/Apollo/wiki/Auto-pause-resume-games))
 - [x] Input only mode
 
+## Per-app display override (`output-name`)
+
+This fork adds an optional per-app `output-name` field to application entries in `apps.json`, editable as **Display (Output Name)** in the web UI under **Applications**.
+
+When set, Apollo uses this value instead of the global `output_name` from `sunshine.conf` while that app is running, and restores the global value when the app exits. This allows creating display presets in Moonlight/Artemis, for example:
+
+| App name | `output-name` |
+| --- | --- |
+| Left Screen | `1` |
+| Right Screen | `0` |
+
+The value is the same display identifier used by the global `output_name` option on the host platform (Linux/KMS: numeric monitor index, Windows: device id, macOS: display id). Leave the field empty to use the global `output_name`.
+
 ## Usage
 
 Refer to LizardByte's documentation hosted on [Read the Docs](https://docs.lizardbyte.dev/projects/sunshine) for now.

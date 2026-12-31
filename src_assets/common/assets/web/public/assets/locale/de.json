@@ -75,6 +75,8 @@
     "name": "Name",
     "output_desc": "Die Datei, in der die Ausgabe des Befehls gespeichert wird, wenn sie nicht angegeben ist, wird die Ausgabe ignoriert",
     "output_name": "Ausgang",
+    "display_override_name": "Bildschirm (Output Name)",
+    "display_override_desc": "Optional: Streamt für diese App einen bestimmten Bildschirm über dessen Apollo output_name (die Display-Nummer aus dem Troubleshooting-Tab bzw. Log, z. B. 0 oder 1). Leer lassen, um die globale Ausgangs-Einstellung zu verwenden.",
     "run_as_desc": "Dies kann für einige Anwendungen notwendig sein, die Administratorrechte benötigen, um ordnungsgemäß zu funktionieren.",
     "wait_all": "Streaming fortsetzen bis alle App-Prozesse beendet sind",
     "wait_all_desc": "Dies wird fortgesetzt, bis alle Prozesse, die von der App gestartet werden, beendet sind. Wenn diese Option deaktiviert ist, wird das Streaming gestoppt, wenn der erste App-Prozess beendet wird, auch wenn andere App-Prozesse noch laufen.",

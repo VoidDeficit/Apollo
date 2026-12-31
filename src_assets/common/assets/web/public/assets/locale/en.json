@@ -105,6 +105,8 @@
     "name": "Name",
     "output_desc": "The file where the output of the command is stored, if it is not specified, the output is ignored",
     "output_name": "Output",
+    "display_override_name": "Display (Output Name)",
+    "display_override_desc": "Optional: stream a specific display for this app by setting its Apollo output_name (the display number from the Troubleshooting tab or log, e.g. 0 or 1). Leave empty to use the global Output setting.",
     "per_client_app_identity": "Per Client App Identity",
     "per_client_app_identity_desc": "Separate the app's identity per-client. Useful when you want different virtual display configurations on this specific app for different clients",
     "reorder_failed": "Failed to reorder apps: ",

@@ -223,6 +223,12 @@ namespace proc {
       display_device::revert_configuration();
     });
 
+    // Allow each app to override the global output_name (display) used for capture
+    if (!_app.output_name.empty()) {
+      config::video.output_name = _app.output_name;
+      BOOST_LOG(info) << "Using app-specific output_name ["sv << _app.output_name << "] for ["sv << _app.name << ']';
+    }
+
     if (!app.gamepad.empty()) {
       _saved_input_config = std::make_shared<config::input_t>(config::input);
       if (app.gamepad == "disabled") {
@@ -1336,6 +1342,8 @@ namespace proc {
           // Process other fields.
           if (app_node.contains("output"))
             ctx.output = parse_env_val(this_env, app_node.value("output", ""));
+          if (app_node.contains("output-name"))
+            ctx.output_name = parse_env_val(this_env, app_node.value("output-name", ""));
           std::string name = parse_env_val(this_env, app_node.value("name", ""));
           if (app_node.contains("cmd"))
             ctx.cmd = parse_env_val(this_env, app_node.value("cmd", ""));
